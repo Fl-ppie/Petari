@@ -7,6 +7,8 @@ public:
     PatchHandler();
 
     void init();
+
+    // Domes
     const char* getNewGalaxy(const char*);
     s32 getGalaxyType(const char*);
     s32 getGalaxyUnlock(const char*);
@@ -14,17 +16,29 @@ public:
     f32 getGalaxyAngle(const char*);
     u32 getReturnDome(const char*);
 
+    // Lumas
+    const char* getNewLumaGalaxy(const char*);
+    const char* getPinkLumaGalaxy(s32);
+    const char* getGreenLumaGalaxy(s32);
+    s32 getStarPieceNum(s32);
+
+    // Gateway
+    const char* getGatewayGalaxy();
+
+    // Network
     u32 getAddress();
     u32 getPort();
 
-    JMapInfoIter getIter(const char* pName) {
-        return mPatchInfo->findElement("name", pName, 0);
-    }
+    // Dome shuffle
+    s32 getDomeIndex(s32);
 
-    JMapInfoIter getNewIter(const char* pNewName) {
-        return mPatchInfo->findElement("new_name", pNewName, 0);
-    }
+    // Mario colours
+    const char* getColour(const char*);
 
-    /* 0x0 */ JMapInfo* mPatchInfo;
-    /* 0x4 */ JMapInfo* mNetworkInfo;
+    /* 0x00 */ JMapInfo* mDomeInfo;
+    /* 0x04 */ JMapInfo* mNetworkInfo;
+    /* 0x08 */ JMapInfo* mLumaInfo;
+    /* 0x0C */ JMapInfo* mGatewayInfo;
+    /* 0x10 */ JMapInfo* mDomeShuffleInfo;
+    /* 0x14 */ JMapInfo* mMarioColoursInfo;
 };
