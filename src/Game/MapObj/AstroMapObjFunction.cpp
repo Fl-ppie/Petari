@@ -1,4 +1,5 @@
 #include "Game/MapObj/AstroMapObjFunction.hpp"
+#include "Archipelago/PatchHandler.hpp"
 #include "Game/Demo/AstroDemoFunction.hpp"
 #include "Game/NameObj/NameObjArchiveListCollector.hpp"
 #include "Game/Screen/GalaxyNamePlate.hpp"
@@ -9,6 +10,7 @@
 #include "Game/Util/JMapUtil.hpp"
 #include "Game/Util/MessageUtil.hpp"
 #include "Game/Util/ObjUtil.hpp"
+#include "Game/Util/SingletonHolder.hpp"
 #include "Game/Util/StringUtil.hpp"
 #include <cstdio>
 
@@ -214,10 +216,13 @@ const char* AstroMapObjFunction::getModelName(const char* pObjName, s32 domeId) 
 
     if (MR::isEqualString(pObjName, "AstroDome")) {
         nameTable = ::cAstroDomeNameTable;
+        domeId = SingletonHolder< PatchHandler >::get()->getDomeIndex(domeId);
     } else if (MR::isEqualString(pObjName, "AstroDomeSky")) {
         nameTable = ::cAstroDomeSkyNameTable;
+        domeId = SingletonHolder< PatchHandler >::get()->getDomeIndex(domeId);
     } else if (MR::isEqualString(pObjName, "AstroDomeEntrance")) {
         nameTable = ::cAstroDomeEntranceNameTable;
+        domeId = SingletonHolder< PatchHandler >::get()->getDomeIndex(domeId);
     } else if (MR::isEqualString(pObjName, "AstroStarPlate")) {
         nameTable = ::cAstroStarPlateNameTable;
     }
@@ -326,9 +331,9 @@ void AstroMapObjFunction::initilizePeculiar(const char* pObjName, LiveActor* pAc
 
     MR::needStageSwitchWriteA(pActor, rIter);
 
-    if (MR::isKinopioExplorerRescued()) {
-        return;
-    }
+    // Archipelago: if (MR::isKinopioExplorerRescued()) {
+    return;
+    // Archipelago: }
 
     MR::onSwitchA(pActor);
 }
