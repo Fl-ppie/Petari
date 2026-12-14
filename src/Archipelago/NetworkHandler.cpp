@@ -22,7 +22,7 @@ void NetworkHandler::init(u32 address, u16 port) {
     u8* octets = reinterpret_cast< u8* >(&address);
 
     if (address == 0 || port == 0) {
-        OSPanic(__FILE__, __LINE__, "Invalid address: %d.%d.%d.%d:%d", octets[0], octets[1], octets[2], octets[3], port);
+        OSPanic("NetworkHandler.cpp", __LINE__, "Invalid address: %d.%d.%d.%d:%d", octets[0], octets[1], octets[2], octets[3], port);
     }
 
     init(octets[0], octets[1], octets[2], octets[3], port);
@@ -47,19 +47,15 @@ void NetworkHandler::update() {
 
     IOSError poll = mWrapper->poll();
 
-    if (poll < 0) {
-        OSReport("Network not initialised.\n");
+    if (poll <= 0) {
         return;
     } else if (poll & POLL_UNK1 || poll & POLL_UNK2) {
         reconnect();
         return;
-    }
-
-    if (!mWrapper->mIsConnected) {
+    } else if (!mWrapper->mIsConnected) {
         OSReport("Connected!\n");
+        mWrapper->mIsConnected = true;
     }
-
-    mWrapper->mIsConnected = true;
 
     if (poll & POLL_IN) {
         u8 recvbuf[32];
@@ -129,8 +125,4 @@ void NetworkHandler::recvPacket(APPacket* pPacket) {
 
 void NetworkHandler::sendPacket(APPacket* pPacket) {
     mSendQueue.push_back(pPacket);
-}
-
-NetworkHandler::~NetworkHandler() {
-    delete mWrapper;
 }

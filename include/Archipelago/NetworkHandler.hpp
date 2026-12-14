@@ -31,8 +31,6 @@ class NetworkHandler {
 public:
     NetworkHandler();
 
-    virtual ~NetworkHandler();
-
     void init(u32 address, u16 port);
     void init(u8 ipv41, u8 ipv42, u8 ipv43, u8 ipv44, u16 port);
     void update();
@@ -48,20 +46,16 @@ public:
             return IOS_ERROR_NOTREADY;
         }
 
+        mWrapper->connect();
+
         if (mWrapper->mIsConnected) {
-            u32 address = mWrapper->mAddress->mAddress;
-            u16 port = mWrapper->mAddress->mPort;
-            
-            delete mWrapper;
-
             OSReport("Disconnected.\n");
-
-            init(address, port);
+            mWrapper->mIsConnected = false;
         }
 
         mReconnectTimer = RECONNECT_TIMEOUT;
 
-        OSReport("Attempting to connect...\n");
+        OSReport("Attempting to (re)connect...\n");
         
         return mWrapper->connect();
     }

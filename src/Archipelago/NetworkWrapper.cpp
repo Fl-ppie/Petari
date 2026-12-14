@@ -216,7 +216,3 @@ IOSError NetworkWrapper::close() {
 
     return error;
 }
-
-NetworkWrapper::~NetworkWrapper() {
-    close();
-}

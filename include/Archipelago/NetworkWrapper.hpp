@@ -57,7 +57,8 @@ struct SocketAddress {
     SocketAddress(Family family, u16 port, u32 address) : mLength(sizeof(SocketAddress)), mFamily(family), mPort(port), mAddress(address) {
     }
 
-    SocketAddress(Family family, u16 port, u8 octet1, u8 octet2, u8 octet3, u8 octet4) : mLength(sizeof(SocketAddress)), mFamily(family), mPort(port) {
+    SocketAddress(Family family, u16 port, u8 octet1, u8 octet2, u8 octet3, u8 octet4)
+        : mLength(sizeof(SocketAddress)), mFamily(family), mPort(port) {
         mOctets[0] = octet1;
         mOctets[1] = octet2;
         mOctets[2] = octet3;
@@ -77,8 +78,6 @@ class NetworkWrapper {
 public:
     NetworkWrapper();
 
-    virtual ~NetworkWrapper();
-    
     void init();
     IOSError open(u32 flags = 0);
     IOSError socket(Family family, Type type, Protocol protocol = IPPROTO_IP);
