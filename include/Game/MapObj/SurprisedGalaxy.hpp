@@ -15,5 +15,5 @@ public:
     void exeExit();
     void exeWait();
 
-    const char* mGalaxyName;
+    /* 0x90 */ const char* mGalaxyName;
 };
