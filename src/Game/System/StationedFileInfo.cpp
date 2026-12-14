@@ -957,6 +957,11 @@ namespace {
             MR::StationedFileInfo::LOAD_TYPE_MOUNT_RESOURCE,
             "/Archipelago/Patch.arc",
         },
+        {
+            MR::StationedFileInfo::HEAP_TYPE_NAPA,
+            MR::StationedFileInfo::LOAD_TYPE_MOUNT_RESOURCE,
+            "/Archipelago/Textures.arc",
+        },
         {},
     };
 };  // namespace

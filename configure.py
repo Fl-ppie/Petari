@@ -2136,7 +2136,7 @@ config.libs = [
                 "Game/Player/MarioActor.cpp",
                 extra_cflags=["-opt nolifetimes"],
             ),
-            Object(MatchingFor(), "Game/Player/MarioActorDraw.cpp"),
+            Object(MatchingFor(ALL), "Game/Player/MarioActorDraw.cpp"),
             Object(MatchingFor(), "Game/Player/MarioActorPunch.cpp"),
             Object(MatchingFor(ALL), "Game/Player/MarioActorCamera.cpp"),
             Object(MatchingFor(ALL), "Game/Player/MarioActorClap.cpp"),

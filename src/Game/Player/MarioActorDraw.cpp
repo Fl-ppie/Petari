@@ -1,3 +1,4 @@
+#include "Archipelago/PatchHandler.hpp"
 #include "Game/LiveActor/DisplayListMaker.hpp"
 #include "Game/LiveActor/ModelManager.hpp"
 #include "Game/MapObj/CollectCounter.hpp"
@@ -26,6 +27,8 @@
 #include "Game/Util/MtxUtil.hpp"
 #include "Game/Util/ObjUtil.hpp"
 #include "Game/Util/SchedulerUtil.hpp"
+#include "Game/Util/SingletonHolder.hpp"
+#include "Game/Util/StringUtil.hpp"
 #include <JSystem/J3DGraphAnimator/J3DJoint.hpp>
 #include <JSystem/J3DGraphAnimator/J3DModelData.hpp>
 #include <JSystem/J3DGraphBase/J3DMaterial.hpp>
@@ -35,6 +38,7 @@
 #include <JSystem/JUtility/JUTTexture.hpp>
 #include <cstring>
 #include <revolution/gd/GDBase.h>
+#include <cstdio>
 
 namespace MR {
     void showMaterial(J3DModel*, const char*);
@@ -137,6 +141,38 @@ void MarioActor::initDrawAndModel() {
 
     initScreenBox();
     MR::startBtp(this, "ElementEnd");
+
+    // Archipelago:
+
+    J3DTexture* pTextures = mModels[0]->getModelData()->getTexture();
+    JUTNameTab* pTextureNames = mModels[0]->getModelData()->getTextureName();
+
+    for (s32 i = 0; i < pTextures->getNum(); i++) {
+        const char* textureName = pTextureNames->getName(i);
+
+        const char* pTextureName = nullptr;
+        const char* pBodyPart = nullptr;
+        if (MR::isEqualString(textureName, "MarioBody.0")) {
+            pTextureName = "MarioBody";
+            pBodyPart = "Overalls";
+        } else if (MR::isEqualString(textureName, "MarioCap.0")) {
+            pTextureName = "MarioCap";
+            pBodyPart = "Hat";
+        } else if (MR::isEqualString(textureName, "MarioHand")) {
+            pTextureName = "MarioHand";
+            pBodyPart = "Gloves";
+        } else {
+            continue;
+        }
+
+        const char* pColour = SingletonHolder< PatchHandler >::get()->getColour(pBodyPart);
+
+        char newTextureName[64];
+        snprintf(newTextureName, sizeof(newTextureName), "%s%s.bti", pTextureName, pColour);
+
+        const ResTIMG* newImage = MR::loadTexFromArc("Textures.arc", newTextureName);
+        pTextures->setResTIMG(i, *newImage);
+    }
 }
 
 void MarioActor::initBeeMario() {

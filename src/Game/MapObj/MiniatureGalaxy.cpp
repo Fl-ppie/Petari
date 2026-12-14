@@ -27,6 +27,7 @@
 #include "Game/Util/StarPointerUtil.hpp"
 #include "Game/Util/StringUtil.hpp"
 #include <cstring>
+#include <cstdio>
 
 namespace {
     const Vec cNamePlateOffset = {0.0f, 1500.0f, 0.0f};
