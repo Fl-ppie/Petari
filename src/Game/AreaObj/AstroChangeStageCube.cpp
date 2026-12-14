@@ -1,4 +1,5 @@
 #include "Game/AreaObj/AstroChangeStageCube.hpp"
+#include "Archipelago/PatchHandler.hpp"
 #include "Game/Util/DemoUtil.hpp"
 #include "Game/Util/EventUtil.hpp"
 #include "Game/Util/JMapIdInfo.hpp"
@@ -7,6 +8,7 @@
 #include "Game/Util/SceneUtil.hpp"
 #include "Game/Util/ScreenUtil.hpp"
 #include "Game/Util/SequenceUtil.hpp"
+#include "Game/Util/SingletonHolder.hpp"
 #include "Game/Util/SoundUtil.hpp"
 
 namespace {
@@ -114,12 +116,19 @@ void AstroChangeStageCube::movement() {
             MR::requestChangeStageInGameMoving("AstroGalaxy", 1, JMapIdInfo(_3C, 0));
             break;
         case 1:
+            // Archipelago
+            MR::requestStartScenarioSelect(SingletonHolder< PatchHandler >::get()->getGatewayGalaxy());
+            break;
+
+            // Archipelago:
+            /*
             if (MR::isOnGameEventFlagRosettaTalkAboutTicoInTower()) {
                 MR::requestStartScenarioSelect("HeavensDoorGalaxy");
             } else {
                 MR::requestChangeStageInGameMoving("HeavensDoorGalaxy", ::cHeavensDoorScenarioNo, JMapIdInfo(_3C, 0));
             }
             break;
+            */
         case 3:
             MR::requestChangeStageInGameMoving("LibraryRoom", 1, JMapIdInfo(_3C, 0));
             break;
