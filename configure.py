@@ -3716,7 +3716,7 @@ config.libs = [
         "JParticle",
         [
             Object(MatchingFor(ALL), "JSystem/JParticle/JPAResourceManager.cpp"),
-            Object(MatchingFor(KOR), "JSystem/JParticle/JPAResource.cpp"),
+            Object(MatchingFor(ALL), "JSystem/JParticle/JPAResource.cpp"),
             Object(
                 MatchingFor(),
                 "JSystem/JParticle/JPABaseShape.cpp",
