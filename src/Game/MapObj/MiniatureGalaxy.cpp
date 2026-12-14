@@ -26,6 +26,7 @@
 #include "Game/Util/SoundUtil.hpp"
 #include "Game/Util/StarPointerUtil.hpp"
 #include "Game/Util/StringUtil.hpp"
+#include <cstring>
 
 namespace {
     const Vec cNamePlateOffset = {0.0f, 1500.0f, 0.0f};
@@ -41,8 +42,15 @@ namespace {
     const s32 cOpenTotalFrame = 150;
     const char* const cDemoNameDomeLecture2 = "ドームレクチャー２";
 
-    const char* getGalayNameFromObjectName(const char* pObjName) {
+    const char* getGalaxyNameFromObjectName(const char* pObjName) {
         return pObjName + strlen("Mini");
+    }
+
+    const char* getObjectNameFromGalaxyName(const char* pGalaxyName) {
+        s32 size = strlen("Mini") + strlen(pGalaxyName) + 1;
+        char* objName = new char[size];
+        snprintf(objName, size, "Mini%s", pGalaxyName);
+        return objName;
     }
 
     bool isVisitedGalaxy(const char* pGalaxyName) {
@@ -95,22 +103,22 @@ void MiniatureGalaxy::init(const JMapInfoIter& rIter) {
 
     // Archipelago: MR::getObjectName(&mObjectName, rIter);
 
-    mObjectName = getPatchHandler()->getNewGalaxy(oldObjectName);
-    mGalaxyName = ::getGalayNameFromObjectName(mObjectName);
+    mOldGalaxyName = ::getGalaxyNameFromObjectName(oldObjectName);
+    mGalaxyName = getPatchHandler()->getNewGalaxy(mOldGalaxyName);
+    mObjectName = ::getObjectNameFromGalaxyName(mGalaxyName);
 
     MR::initDefaultPos(this, rIter);
     mInitPos.set(mPosition);
 
     // Archipelago:
-    mType = getPatchHandler()->getGalaxyType(oldObjectName);
-    mRadius = getPatchHandler()->getGalaxyOrbitRadius(oldObjectName);
-    mAngle = getPatchHandler()->getGalaxyAngle(oldObjectName);
-    mOldGalaxyName = ::getGalayNameFromObjectName(oldObjectName);
+    mType = getPatchHandler()->getGalaxyType(mOldGalaxyName);
+    mRadius = getPatchHandler()->getGalaxyOrbitRadius(mOldGalaxyName);
+    mAngle = getPatchHandler()->getGalaxyAngle(mOldGalaxyName);
 
     // Archipelago: s32 arg0 = -1;
     // Archipelago: MR::getJMapInfoArg0NoInit(rIter, &arg0);
     // Archipelago: mType = arg0;
-
+    
     initModelManagerWithAnm(isUseKoopaFaceModel() ? "MiniKoopaGalaxy" : mObjectName, nullptr, false);
 
     initEffectKeeper(0, nullptr, false);
@@ -251,11 +259,17 @@ void MiniatureGalaxy::kill() {
 void MiniatureGalaxy::makeArchiveList(NameObjArchiveListCollector* pCollector, const JMapInfoIter& rIter) {
     const char* objectName;
 
-    s32 arg0 = -1;
-    MR::getJMapInfoArg0NoInit(rIter, &arg0);
-    s32 type = arg0;
+    // Archipelago: s32 arg0 = -1;
+    // Archipelago: MR::getJMapInfoArg0NoInit(rIter, &arg0);
+    // Archipelago: s32 type = arg0;
 
     MR::getObjectName(&objectName, rIter);
+
+    // Archiepelago:
+    const char* oldGalaxyName = ::getGalaxyNameFromObjectName(objectName);
+    const char* galaxyName = getPatchHandler()->getNewGalaxy(oldGalaxyName);
+    objectName = ::getObjectNameFromGalaxyName(galaxyName);
+    s32 type = getPatchHandler()->getGalaxyType(oldGalaxyName);
 
     if (type == MiniatureGalaxyType_Normal) {
         pCollector->addArchive(objectName);
@@ -274,7 +288,7 @@ void MiniatureGalaxy::makeArchiveList(NameObjArchiveListCollector* pCollector, c
         }
 
         pCollector->addArchive(isUnknownKoopa ? "MiniKoopaGalaxy" : objectName);
-        // Archipelago: pCollector->addArchive(::isUseKoopaFaceModel(objectName, ::getGalayNameFromObjectName(objectName)) ? "MiniKoopaGalaxy" :
+        // Archipelago: pCollector->addArchive(::isUseKoopaFaceModel(objectName, ::getGalaxyNameFromObjectName(objectName)) ? "MiniKoopaGalaxy" :
         // objectName);
         pCollector->addArchive("MiniatureGalaxyUnknownKoopa");
     }
