@@ -1,10 +1,21 @@
 #include "Game/System/StarPieceAlmsStorage.hpp"
+#include "Archipelago/PatchHandler.hpp"
 #include "Game/Util/HashUtil.hpp"
 #include "Game/Util/MathUtil.hpp"
 #include "Game/Util/MemoryUtil.hpp"
+#include "Game/Util/SingletonHolder.hpp"
 
 namespace {
     const static u32 sMaxValueArray[] = {32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 400, 400, 600, 1200, 1600, 1000, 800, 32767};
+
+    // Archipelago:
+    u32 getRequirement(int idx) {
+        if (idx < 8) {
+            return 32767;
+        }
+
+        return SingletonHolder< PatchHandler >::get()->getStarPieceNum(idx - 8);
+    }
 };  // namespace
 
 StarPieceAlmsStorage::StarPieceAlmsStorage() : mValueArray() {
@@ -20,12 +31,14 @@ s32 StarPieceAlmsStorage::getValue(int idx) const {
 }
 
 s32 StarPieceAlmsStorage::getMaxValue(int idx) const {
-    return ::sMaxValueArray[idx];
+    return ::getRequirement(idx);
+    // Archipelago: return ::sMaxValueArray[idx];
 }
 
 void StarPieceAlmsStorage::addValue(int idx, int add) {
     s32 value = mValueArray[idx];
-    s32 maxValue = ::sMaxValueArray[idx];
+    s32 maxValue = ::getRequirement(idx);
+    // Archipelago: s32 maxValue = ::sMaxValueArray[idx];
 
     mValueArray[idx] = MR::clamp(value + add, 0, maxValue);
 }

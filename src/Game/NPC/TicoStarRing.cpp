@@ -1,4 +1,5 @@
 #include "Game/NPC/TicoStarRing.hpp"
+#include "Archipelago/PatchHandler.hpp"
 #include "Game/LiveActor/Nerve.hpp"
 #include "Game/NPC/TicoGalaxy.hpp"
 #include "Game/Util/ActorSwitchUtil.hpp"
@@ -6,6 +7,7 @@
 #include "Game/Util/JMapUtil.hpp"
 #include "Game/Util/MessageUtil.hpp"
 #include "Game/Util/NPCUtil.hpp"
+#include "Game/Util/SingletonHolder.hpp"
 
 namespace NrvTicoStarRing {
     NEW_NERVE(TicoStarRingNrvWait, TicoStarRing, Wait);
@@ -27,6 +29,12 @@ void TicoStarRing::init(const JMapInfoIter& rIter) {
         s32 challengeGalaxy = 0;
         MR::getJMapInfoArg0NoInit(rIter, &challengeGalaxy);
 
+        // Archipelago
+        const char* pGalaxyName = SingletonHolder< PatchHandler >::get()->getGreenLumaGalaxy(challengeGalaxy);
+        mGalaxyName = &pGalaxyName[strlen("Surp")];
+
+        // Archipelago:
+        /*
         switch (challengeGalaxy) {
         case 0:
             mGalaxyName = "TamakoroExLv2Galaxy";
@@ -41,6 +49,7 @@ void TicoStarRing::init(const JMapInfoIter& rIter) {
             mGalaxyName = "PeachCastleFinalGalaxy";
             break;
         }
+        */
 
         MR::setMessageArgToCurrentGalaxyName(mMsgCtrl, mGalaxyName);
 

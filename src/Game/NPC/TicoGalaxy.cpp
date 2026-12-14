@@ -1,4 +1,5 @@
 #include "Game/NPC/TicoGalaxy.hpp"
+#include "Archipelago/PatchHandler.hpp"
 #include "Game/MapObj/StarPieceDirector.hpp"
 #include "Game/NPC/TicoStarRing.hpp"
 #include "Game/System/GameEventFlagTable.hpp"
@@ -8,9 +9,14 @@
 #include "Game/Util/MessageUtil.hpp"
 #include "Game/Util/ObjUtil.hpp"
 #include "Game/Util/ScreenUtil.hpp"
+#include "Game/Util/SingletonHolder.hpp"
 
 namespace {
     static const char* sInfoMessageID = "InformationGalaxy";
+
+    // Archipelago
+    // Converts the Luma's starbit index into required grand star number
+    static s32 sConversionTable[] = {0, 1, 2, 5, 5, 4, 3};
 };  // namespace
 
 TicoGalaxy::TicoGalaxy(const char* pName) : TicoFat(pName), mGalaxyName() {
@@ -54,16 +60,20 @@ void TicoGalaxy::startEat() {
 }
 
 bool TicoGalaxy::enableAppear() {
-    // Converts the Luma's starbit index into required grand star number
-    s32 conversionTable[] = {1, 2, 3, 6, 6, 5, 4};
-    return MR::hasGrandStar(conversionTable[_1EC]);
+    return MR::hasGrandStar(::sConversionTable[_1EC] + 1);
     // Archipelago: return MR::isAppearGalaxy(mGalaxyName);
 }
 
 void TicoGalaxy::initStarPieceSaveData(const JMapInfoIter& rIter) {
     MR::getJMapInfoArg7WithInit(rIter, &_1EC);
-    mGalaxyName = GameEventFlagTable::getExclamationGalaxyNameFromIndex(_1EC);
-    _1E4 = GameEventFlagTable::getStarPieceNumToOpenExclamationGalaxy(mGalaxyName);
+
+    // Archipelago
+    mGalaxyName = SingletonHolder< PatchHandler >::get()->getPinkLumaGalaxy(::sConversionTable[_1EC]);
+    _1E4 = SingletonHolder< PatchHandler >::get()->getStarPieceNum(::sConversionTable[_1EC]);
+
+    // Archipelago: mGalaxyName = GameEventFlagTable::getExclamationGalaxyNameFromIndex(_1EC);
+    // Archipelago: _1E4 = GameEventFlagTable::getStarPieceNumToOpenExclamationGalaxy(mGalaxyName);
+
     s32 starPieceNum = MR::getStarPieceNumGivingToTicoGalaxy(_1EC);
     _1E0 = (_1E4 - starPieceNum <= 0) ? 0 : _1E4 - starPieceNum;
 }

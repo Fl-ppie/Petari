@@ -1,4 +1,5 @@
 #include "Game/MapObj/SurprisedGalaxy.hpp"
+#include "Archipelago/PatchHandler.hpp"
 #include "Game/LiveActor/Nerve.hpp"
 #include "Game/Util/ActorSensorUtil.hpp"
 #include "Game/Util/ActorSwitchUtil.hpp"
@@ -10,6 +11,7 @@
 #include "Game/Util/ObjUtil.hpp"
 #include "Game/Util/ScreenUtil.hpp"
 #include "Game/Util/SequenceUtil.hpp"
+#include "Game/Util/SingletonHolder.hpp"
 #include "Game/Util/SoundUtil.hpp"
 #include "Game/Util/StringUtil.hpp"
 
@@ -29,6 +31,9 @@ void SurprisedGalaxy::init(const JMapInfoIter& rIter) {
         mGalaxyName = "SurfingLv1Galaxy";
     } else {
         mGalaxyName = &objName[strlen("Surp")];
+
+        // Archipelago:
+        mGalaxyName = SingletonHolder< PatchHandler >::get()->getNewLumaGalaxy(mGalaxyName);
     }
 
     MR::initDefaultPos(this, rIter);
