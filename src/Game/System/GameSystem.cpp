@@ -204,10 +204,6 @@ void GameSystem::frameLoop() {
     MainLoopFramework::sManager->endRender();
     update();
 
-    // Archipelago
-    SingletonHolder< NetworkHandler >::get()->update();
-    SingletonHolder< Deathlink >::get()->update();
-
     calcAnim();
     mObjHolder->captureIfAllowForScreenPreserver();
     MainLoopFramework::sManager->endFrame();
@@ -233,6 +229,11 @@ void GameSystem::update() {
     SingletonHolder< GameSystemResetAndPowerProcess >::get()->movement();
     mSceneController->checkRequestAndChangeScene();
     mObjHolder->update();
+    
+    // Archipelago
+    SingletonHolder< NetworkHandler >::get()->update();
+    SingletonHolder< Deathlink >::get()->update();
+
     mHomeButtonLayout->movement();
 
     if (!mHomeButtonLayout->isActive()) {
