@@ -7,7 +7,7 @@ namespace {
 };
 
 PatchHandler::PatchHandler()
-    : mDomeInfo(), mNetworkInfo(), mLumaInfo(), mGatewayInfo(), mDomeShuffleInfo(), mMarioColoursInfo(), mPowerStarColoursInfo() {
+    : mDomeInfo(), mNetworkInfo(), mLumaInfo(), mGatewayInfo(), mDomeShuffleInfo(), mMarioColoursInfo(), mPowerStarColoursInfo(), mOptionsInfo() {
     mDomeInfo = new JMapInfo();
     mNetworkInfo = new JMapInfo();
     mLumaInfo = new JMapInfo();
@@ -15,6 +15,7 @@ PatchHandler::PatchHandler()
     mDomeShuffleInfo = new JMapInfo();
     mMarioColoursInfo = new JMapInfo();
     mPowerStarColoursInfo = new JMapInfo();
+    mOptionsInfo = new JMapInfo();
 }
 
 void PatchHandler::init() {
@@ -25,6 +26,7 @@ void PatchHandler::init() {
     mDomeShuffleInfo->attach(MR::loadResourceFromArc(::sPatchFile, "DomeShuffle.bcsv"));
     mMarioColoursInfo->attach(MR::loadResourceFromArc(::sPatchFile, "MarioColours.bcsv"));
     mPowerStarColoursInfo->attach(MR::loadResourceFromArc(::sPatchFile, "StarColours.bcsv"));
+    mOptionsInfo->attach(MR::loadResourceFromArc(::sPatchFile, "Options.bcsv"));
 }
 
 const char* PatchHandler::getNewGalaxy(const char* pGalaxyName) {

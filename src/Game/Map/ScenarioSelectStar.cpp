@@ -1,8 +1,10 @@
 #include "Game/Map/ScenarioSelectStar.hpp"
+#include "Archipelago/PatchHandler.hpp"
 #include "Game/LiveActor/Nerve.hpp"
 #include "Game/MapObj/PowerStar.hpp"
 #include "Game/Util/MathUtil.hpp"
 #include "Game/Util/ObjUtil.hpp"
+#include "Game/Util/SingletonHolder.hpp"
 #include "Game/Util/SoundUtil.hpp"
 
 namespace {
@@ -91,6 +93,11 @@ bool ScenarioSelectStar::isAppearEnd() const {
 }
 
 void ScenarioSelectStar::setup(s32 scenarioNo, int starCollectedStatus, const TVec3f& rPos, s32 starId) {
+    // Archipelago:
+    if (SingletonHolder< PatchHandler >::get()->getColourVisibility()) {
+        starCollectedStatus = !starCollectedStatus;
+    }
+
     mStarCollectedStatus = starCollectedStatus;
     mScenarioNo = scenarioNo;
     mBasePos.set(rPos);

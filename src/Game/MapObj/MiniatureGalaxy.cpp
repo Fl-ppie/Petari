@@ -175,7 +175,7 @@ void MiniatureGalaxy::appear() {
         mState = MiniatureGalaxyState_Open;
     } else if (MR::canOpenGalaxy(mOldGalaxyName)) {
         mState = MiniatureGalaxyState_New;
-    } else if (mType == MiniatureGalaxyType_Hatena) {
+    } else if (mType == MiniatureGalaxyType_Hatena && getPatchHandler()->getGalaxyVisibility() != 2) {
         mState = MiniatureGalaxyState_Hatena;
     } else {
         mState = MiniatureGalaxyState_Unknown;
@@ -414,7 +414,16 @@ void MiniatureGalaxy::initPartsModel() {
     mSelectModel = ::createGalaxyPart("選択時モデル", "MiniatureGalaxySelect", mPosMtx, false);
     ::initGalaxyPart(mSelectModel);
 
-    if (mType == MiniatureGalaxyType_Hatena) {
+    // Archipelago: if (mType == MiniatureGalaxyType_Hatena) {
+    // Archipelago:     return;
+    // Archipelago: }
+
+    // Archipelago:
+    if (getPatchHandler()->getGalaxyVisibility() == 2) {
+        return;
+    }
+
+    if (getPatchHandler()->getGalaxyVisibility() == 1 && mType == MiniatureGalaxyType_Hatena) {
         return;
     }
 

@@ -38,6 +38,10 @@ public:
     // Powerstar colours
     s32 getColourFrame(const char*, s32);
 
+    // Options
+    s32 getGalaxyVisibility();
+    s32 getColourVisibility();
+
     /* 0x00 */ JMapInfo* mDomeInfo;
     /* 0x04 */ JMapInfo* mNetworkInfo;
     /* 0x08 */ JMapInfo* mLumaInfo;
@@ -45,4 +49,5 @@ public:
     /* 0x10 */ JMapInfo* mDomeShuffleInfo;
     /* 0x14 */ JMapInfo* mMarioColoursInfo;
     /* 0x18 */ JMapInfo* mPowerStarColoursInfo;
+    /* 0x1C */ JMapInfo* mOptionsInfo;
 };

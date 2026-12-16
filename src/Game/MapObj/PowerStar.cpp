@@ -59,6 +59,11 @@ namespace {
     const char* const cStageClearAnimNameKoopaVs3 = "GrandStarGetKoopaVs3";
 
     void setupColor(LiveActor* pActor, bool useFrame, int frame) {
+        // Archipelago:
+        if (SingletonHolder< PatchHandler >::get()->getColourVisibility()) {
+            useFrame = !useFrame;
+        }
+
         MR::startBtp(pActor, "PowerStar");
         MR::setBtpFrameAndStop(pActor, useFrame ? 0.0f : frame);
         MR::startBva(pActor, "PowerStar");
