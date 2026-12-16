@@ -58,7 +58,7 @@ void GameSystemException::init() {
 void GameSystemException::handleException(OSError error, OSContext* pContext, u32 dsisr, u32 dar) {
     if (JUTVideo::getManager() == nullptr) {
         JUTException::sConsole->mOutput = 2;
-        JUTException::sConsole->mVisible = false;
+        // Archipelago: JUTException::sConsole->mVisible = false;
         JUTAssertion::setVisible(false);
     }
 
@@ -82,12 +82,12 @@ void GameSystemException::handleException(OSError error, OSContext* pContext, u3
         u32 padCommandTrigger = 0;
         u32 padCommandHold = 0;
 
-        while (::cDispExceptionCommand[padCommandSuccessCounter]) {
+        // Archipelago: while (::cDispExceptionCommand[padCommandSuccessCounter]) {
             JUTException::waitTime(100);
             JUTException::sErrorManager->readPad(&padCommandTrigger, &padCommandHold);
 
             if (padCommandTrigger == 0) {
-                continue;
+                // Archipelago: continue;
             }
 
             if ((::cDispExceptionCommand[padCommandSuccessCounter] & padCommandTrigger) == ::cDispExceptionCommand[padCommandSuccessCounter]) {
@@ -95,6 +95,6 @@ void GameSystemException::handleException(OSError error, OSContext* pContext, u3
             } else {
                 padCommandSuccessCounter = 0;
             }
-        }
+        // Archipelago: }
     }
 }

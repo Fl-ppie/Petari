@@ -115,7 +115,7 @@ void __OSUnhandledException(__OSException exception, OSContext* context, u32 dsi
 
     if (!(context->srr1 & 2)) {
         OSReport("Non-recoverable Exception %d", exception);
-    } else {
+    } // Archipelago: else {
         if (exception == 6 && (context->srr1 & (0x80000000 >> 11)) && __OSErrorTable[16] != 0) {
             u32 fpscr;
             u32 msr;
@@ -162,7 +162,7 @@ void __OSUnhandledException(__OSException exception, OSContext* context, u32 dsi
         }
 
         OSReport("Unhandled Exception %d", exception);
-    }
+    // Archipelago: }
 
     OSReport("\n");
     OSDumpContext(context);
