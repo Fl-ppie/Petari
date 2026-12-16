@@ -35,10 +35,14 @@ public:
     // Mario colours
     const char* getColour(const char*);
 
+    // Powerstar colours
+    s32 getColourFrame(const char*, s32);
+
     /* 0x00 */ JMapInfo* mDomeInfo;
     /* 0x04 */ JMapInfo* mNetworkInfo;
     /* 0x08 */ JMapInfo* mLumaInfo;
     /* 0x0C */ JMapInfo* mGatewayInfo;
     /* 0x10 */ JMapInfo* mDomeShuffleInfo;
     /* 0x14 */ JMapInfo* mMarioColoursInfo;
+    /* 0x18 */ JMapInfo* mPowerStarColoursInfo;
 };

@@ -1,17 +1,20 @@
 #include "Archipelago/PatchHandler.hpp"
 #include "Game/Util/ObjUtil.hpp"
+#include <cstdio>
 
 namespace {
     const char* sPatchFile = "Patch.arc";
 };
 
-PatchHandler::PatchHandler() : mDomeInfo(), mNetworkInfo(), mLumaInfo(), mGatewayInfo(), mDomeShuffleInfo(), mMarioColoursInfo() {
+PatchHandler::PatchHandler()
+    : mDomeInfo(), mNetworkInfo(), mLumaInfo(), mGatewayInfo(), mDomeShuffleInfo(), mMarioColoursInfo(), mPowerStarColoursInfo() {
     mDomeInfo = new JMapInfo();
     mNetworkInfo = new JMapInfo();
     mLumaInfo = new JMapInfo();
     mGatewayInfo = new JMapInfo();
-    mDomeShuffleInfo =  new JMapInfo();
+    mDomeShuffleInfo = new JMapInfo();
     mMarioColoursInfo = new JMapInfo();
+    mPowerStarColoursInfo = new JMapInfo();
 }
 
 void PatchHandler::init() {
@@ -21,6 +24,7 @@ void PatchHandler::init() {
     mGatewayInfo->attach(MR::loadResourceFromArc(::sPatchFile, "Gateway.bcsv"));
     mDomeShuffleInfo->attach(MR::loadResourceFromArc(::sPatchFile, "DomeShuffle.bcsv"));
     mMarioColoursInfo->attach(MR::loadResourceFromArc(::sPatchFile, "MarioColours.bcsv"));
+    mPowerStarColoursInfo->attach(MR::loadResourceFromArc(::sPatchFile, "StarColours.bcsv"));
 }
 
 const char* PatchHandler::getNewGalaxy(const char* pGalaxyName) {
@@ -182,4 +186,18 @@ const char* PatchHandler::getColour(const char* pPartName) {
     }
 
     return nullptr;
+}
+
+s32 PatchHandler::getColourFrame(const char* pStageName, s32 idx) {
+    JMapInfoIter iter = mPowerStarColoursInfo->findElement("stage_name", pStageName, 0);
+
+    char buf[16];
+    snprintf(buf, sizeof(buf), "scenario_%d", idx);
+
+    s32 frame = -1;
+    if (iter.getValue(buf, &frame)) {
+        return frame;
+    }
+
+    return -1;
 }

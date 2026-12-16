@@ -1,4 +1,5 @@
 #include "Game/MapObj/PowerStar.hpp"
+#include "Archipelago/PatchHandler.hpp"
 #include "Game/Camera/CameraTargetArg.hpp"
 #include "Game/LiveActor/LiveActorGroup.hpp"
 #include "Game/LiveActor/ModelObj.hpp"
@@ -6,6 +7,7 @@
 #include "Game/MapObj/PowerStarAppearPoint.hpp"
 #include "Game/MapObj/PowerStarHolder.hpp"
 #include "Game/NameObj/NameObjArchiveListCollector.hpp"
+#include "Game/System/GameSequenceFunction.hpp"
 #include "Game/Util/ActorCameraUtil.hpp"
 #include "Game/Util/ActorMovementUtil.hpp"
 #include "Game/Util/ActorSensorUtil.hpp"
@@ -26,6 +28,7 @@
 #include "Game/Util/PlayerUtil.hpp"
 #include "Game/Util/SceneUtil.hpp"
 #include "Game/Util/SequenceUtil.hpp"
+#include "Game/Util/SingletonHolder.hpp"
 #include "Game/Util/SoundUtil.hpp"
 #include "Game/Util/StarPointerUtil.hpp"
 
@@ -39,7 +42,16 @@ void PowerStar_FORCE_MATCH_SDATA2() {
 }
 
 const GXColor lightColor[] = {
-    {0x96, 0x96, 0x32, 0}, {0x32, 0x32, 0x96, 0}, {0x32, 0x96, 0x32, 0}, {0x96, 0x32, 0x32, 0}, {0x64, 0x64, 0x64, 0},
+    {0x96, 0x96, 0x32, 0},
+    {0x32, 0x32, 0x96, 0},
+    {0x32, 0x96, 0x32, 0},
+    {0x96, 0x32, 0x32, 0},
+    {0x64, 0x64, 0x64, 0},
+    // Archipelago:
+    {0, 0xEE, 0xEE, 0},
+    {0xAF, 0x99, 0xF9, 0},
+    {0x6D, 0x8B, 0xE8, 0},
+    {0xFA, 0x80, 0x72, 0},
 };
 
 namespace {
@@ -53,8 +65,8 @@ namespace {
         MR::setBvaFrameAndStop(pActor, useFrame ? 1.0f : 0.0f);
     }
 
-    void setupColorGrandStar(LiveActor* pActor, bool dontStartRecover) {
-        if (dontStartRecover) {
+    void setupColorGrandStar(LiveActor* pActor, bool collected) {
+        if (collected) {
             MR::showMaterial(pActor, "GrandStarEmpty");
             MR::hideMaterial(pActor, "FooMat");
         } else {
@@ -215,6 +227,9 @@ void PowerStar::setupColor(LiveActor* pActor, const NameObj* a2, s32 a3) {
         val = 3;
     }
 
+    // Archipelago:
+    val = SingletonHolder< PatchHandler >::get()->getColourFrame(MR::getCurrentStageName(), MR::getCurrentScenarioNo());
+
     if (MR::isGrandStarInCurrentStageWithDeclarer(a2->mName, a3)) {
         ::setupColorGrandStar(pActor, hasPowerStar);
     } else {
@@ -232,6 +247,10 @@ void PowerStar::setupColorAtResultSequence(LiveActor* pPowerStar, bool a2) {
     } else if (MR::isPowerStarRedAtResultSequence()) {
         val = 3;
     }
+
+    // Archipelago:
+    val = SingletonHolder< PatchHandler >::get()->getColourFrame(GameSequenceFunction::getClearedStageName(),
+                                                                 GameSequenceFunction::getClearedPowerStarId());
 
     if (a2) {
         ::setupColorGrandStar(pPowerStar, hasStarAtRes);
@@ -272,7 +291,11 @@ f32 PowerStar::getPowerStarWaitRotateSpeed() {
     return 3.0f;
 }
 
-s32 PowerStar::getBtpFrameCurrentStage(s32 a1) {
+s32 PowerStar::getBtpFrameCurrentStage(s32 idx) {
+    return SingletonHolder< PatchHandler >::get()->getColourFrame(MR::getCurrentStageName(), idx);
+
+    // Archipelago:
+    /*
     if (MR::isPowerStarGreenInCurrentStage(a1)) {
         return 2;
     }
@@ -282,6 +305,7 @@ s32 PowerStar::getBtpFrameCurrentStage(s32 a1) {
     }
 
     return 0;
+    */
 }
 
 bool PowerStar::isCurrentStageKoopaVs3() {
