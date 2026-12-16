@@ -143,34 +143,37 @@ void MarioActor::initDrawAndModel() {
     MR::startBtp(this, "ElementEnd");
 
     // Archipelago:
-
     J3DTexture* pTextures = mModels[0]->getModelData()->getTexture();
     JUTNameTab* pTextureNames = mModels[0]->getModelData()->getTextureName();
 
     for (s32 i = 0; i < pTextures->getNum(); i++) {
-        const char* textureName = pTextureNames->getName(i);
+        const char* marioTexture = pTextureNames->getName(i);
 
         const char* pTextureName = nullptr;
         const char* pBodyPart = nullptr;
-        if (MR::isEqualString(textureName, "MarioBody.0")) {
-            pTextureName = "MarioBody";
+        if (MR::isEqualString(marioTexture, "MarioBody.0")) {
+            pTextureName = "Body";
             pBodyPart = "Overalls";
-        } else if (MR::isEqualString(textureName, "MarioCap.0")) {
-            pTextureName = "MarioCap";
+        } else if (MR::isEqualString(marioTexture, "MarioCap.0")) {
+            pTextureName = "Cap";
             pBodyPart = "Hat";
-        } else if (MR::isEqualString(textureName, "MarioHand")) {
-            pTextureName = "MarioHand";
+        } else if (MR::isEqualString(marioTexture, "MarioHand")) {
+            pTextureName = "Hand";
             pBodyPart = "Gloves";
         } else {
             continue;
         }
 
+        const char* pBrother = gIsLuigi ? "Luigi" : "Mario";
         const char* pColour = SingletonHolder< PatchHandler >::get()->getColour(pBodyPart);
 
         char newTextureName[64];
-        snprintf(newTextureName, sizeof(newTextureName), "%s%s.bti", pTextureName, pColour);
+        snprintf(newTextureName, sizeof(newTextureName), "%s%s%s.bti", pBrother, pTextureName, pColour);
 
-        const ResTIMG* newImage = MR::loadTexFromArc("Textures.arc", newTextureName);
+        char textureFile[64];
+        snprintf(textureFile, sizeof(textureFile), "Textures%s.arc", pBrother);
+
+        const ResTIMG* newImage = MR::loadTexFromArc(textureFile, newTextureName);
         pTextures->setResTIMG(i, *newImage);
     }
 }

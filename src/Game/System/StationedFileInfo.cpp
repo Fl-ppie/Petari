@@ -960,7 +960,12 @@ namespace {
         {
             MR::StationedFileInfo::HEAP_TYPE_NAPA,
             MR::StationedFileInfo::LOAD_TYPE_MOUNT_RESOURCE,
-            "/Archipelago/Textures.arc",
+            "/Archipelago/TexturesMario.arc",
+        },
+        {
+            MR::StationedFileInfo::HEAP_TYPE_NAPA,
+            MR::StationedFileInfo::LOAD_TYPE_MOUNT_RESOURCE,
+            "/Archipelago/TexturesLuigi.arc",
         },
         {},
     };
