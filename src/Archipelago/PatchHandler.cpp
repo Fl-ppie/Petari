@@ -203,3 +203,25 @@ s32 PatchHandler::getColourFrame(const char* pStageName, s32 idx) {
 
     return -1;
 }
+
+s32 PatchHandler::getGalaxyVisibility() {
+    JMapInfoIter iter = mOptionsInfo->findElement("name", "hide_galaxy", 0);
+
+    s32 visibility = -1;
+    if (iter.getValue("value", &visibility)) {
+        return visibility;
+    }
+
+    return -1;
+}
+
+s32 PatchHandler::getColourVisibility() {
+    JMapInfoIter iter = mOptionsInfo->findElement("name", "star_colours", 0);
+
+    s32 visibility = -1;
+    if (iter.getValue("value", &visibility)) {
+        return visibility;
+    }
+
+    return -1;
+}
